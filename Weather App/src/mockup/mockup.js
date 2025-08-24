@@ -1,0 +1,51 @@
+export const mockup = {
+    "location": {
+        "name": "Barcelona",
+        "region": "Catalonia",
+        "country": "Spain",
+        "lat": 41.3833,
+        "lon": 2.1833,
+        "tz_id": "Europe/Madrid",
+        "localtime_epoch": 1756057475,
+        "localtime": "2025-08-24 19:44"
+    },
+    "current": {
+        "last_updated_epoch": 1756056600,
+        "last_updated": "2025-08-24 19:30",
+        "temp_c": 28.3,
+        "temp_f": 82.9,
+        "is_day": 1,
+        "condition": {
+            "text": "Partly cloudy",
+            "icon": "//cdn.weatherapi.com/weather/64x64/day/116.png",
+            "code": 1003
+        },
+        "wind_mph": 8.7,
+        "wind_kph": 14.0,
+        "wind_degree": 195,
+        "wind_dir": "SSW",
+        "pressure_mb": 1014.0,
+        "pressure_in": 29.94,
+        "precip_mm": 0.0,
+        "precip_in": 0.0,
+        "humidity": 70,
+        "cloud": 50,
+        "feelslike_c": 31.4,
+        "feelslike_f": 88.4,
+        "windchill_c": 26.9,
+        "windchill_f": 80.4,
+        "heatindex_c": 29.0,
+        "heatindex_f": 84.2,
+        "dewpoint_c": 20.8,
+        "dewpoint_f": 69.4,
+        "vis_km": 10.0,
+        "vis_miles": 6.0,
+        "uv": 0.4,
+        "gust_mph": 10.1,
+        "gust_kph": 16.3,
+        "short_rad": 615.54,
+        "diff_rad": 99.2,
+        "dni": 818.96,
+        "gti": 324.54
+    }
+}
