@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react"
+import { getCurrentWeatherData } from "../logic/fetching"
 
 export function CurrentWeather({ city, setCurrent, setLocation, current, location, api_key }) {
   useEffect(() => {
-    fetch(`https://api.weatherapi.com/v1/current.json?key=${api_key}&q=${city}&aqi=no`)
-      .then(res => res.json())
-      .then(response => {
-        setCurrent(response.current)
-        setLocation(response.location)
-      }
-      )
+    const { setLocation, setCurrent } = getCurrentWeatherData(city)
   }, [city])
   return (
     <main className='main'>

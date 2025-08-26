@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { CurrentWeather } from './components/CurrentWeather.jsx'
+import { ForecastWeather } from './components/ForecastWeather.jsx'
 import { mockup } from './mockup/mockup.js'
 
 const WEATHER_KEY_API = '18775d1e62144ec3852173019252408'
@@ -30,6 +31,7 @@ function App() {
         </form>
       </header>
       <CurrentWeather api_key={WEATHER_KEY_API} city={city} setCurrent={setCurrent} setLocation={setLocation} current={current} location={location}/>
+      <ForecastWeather city={city} api_key={WEATHER_KEY_API} />
     </>
   )
 }
