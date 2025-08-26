@@ -7,5 +7,6 @@ export function getCurrentWeatherData(city) {
       location = response.location
       current = response.current
     })
-  return { location, current }
+    setLocation(location)
+    setCurrent(current)
 }

@@ -3,8 +3,8 @@ import { getCurrentWeatherData } from "../logic/fetching"
 
 export function CurrentWeather({ city, setCurrent, setLocation, current, location, api_key }) {
   useEffect(() => {
-    const { setLocation, setCurrent } = getCurrentWeatherData(city)
-  }, [city])
+    getCurrentWeatherData(city, setLocation, setCurrent)
+  }, [city, setLocation, setCurrent])
   return (
     <main className='main'>
       <h1>El tiempo en {location ? location.name : '-'}, {location ? location.country : ''}</h1>
