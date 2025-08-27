@@ -1,24 +1,25 @@
-import { useState, useEffect } from "react"
+import { useEffect } from "react"
+import { getCurrentWeather } from "../logic/fetching"
+import { getFormatedCurrentData } from "../logic/formating"
 
-export function CurrentWeather({ city, setCurrent, setLocation, current, location, api_key }) {
+export function CurrentWeather({ city, setCurrent, setLocation, current, location }) {
   useEffect(() => {
-    fetch(`https://api.weatherapi.com/v1/current.json?key=${api_key}&q=${city}&aqi=no`)
-      .then(res => res.json())
-      .then(response => {
-        setCurrent(response.current)
-        setLocation(response.location)
-      }
-      )
-  }, [city])
+    getCurrentWeather(city, setCurrent, setLocation)
+  }, [city, setCurrent, setLocation])
+
+  let [ temp, cityLocation, feelsLike, conditionIcon, lastUpdate ] = getFormatedCurrentData(current, location)
+
   return (
-    <main className='main'>
-      <h1>El tiempo en {location ? location.name : '-'}, {location ? location.country : ''}</h1>
-      <img src={current ? current.condition?.icon : null} />
-      <section className='data_weather'>
-        <p>Hace una temperatura de <span>{current ? current.temp_c : '-'} ºC, la sensación térmica es de <span>{current ? current.feelslike_c : '-'} ºC</span></span></p>
-        <p>El cielo esta {current ? current.condition.text : '-'}</p>
+    <main>
+      <section className="current_weather">
+        <div>
+          <span className="temp"><span className="tempNum">{temp}</span> ºC</span>
+          <h1>{cityLocation}</h1>
+          <span className="sensation">Sensación térmica de <span>{feelsLike} ºC</span></span>
+        </div>
+        <img src={conditionIcon} />
       </section>
-      <p>Última actualización: {current ? current.last_updated : '-'}</p>
+      <span className="info_time">Última actualización: {lastUpdate}</span>
     </main>
   )
 }

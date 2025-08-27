@@ -1,22 +1,26 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { CurrentWeather } from './components/CurrentWeather.jsx'
-import { mockup } from './mockup/mockup.js'
-
-const WEATHER_KEY_API = '18775d1e62144ec3852173019252408'
-const city = 'Barcelona'
-
 
 function App() {
-
-  const [ city, setCity ] = useState('Barcelona')
+  const [ city, setCity ] = useState(localStorage.getItem("city"))
   const [ current, setCurrent ] = useState()
   const [ location, setLocation ] = useState()
 
+  useEffect(() => {
+    if (city != null) {
+      window.localStorage.removeItem("city")
+      window.localStorage.setItem("city", city)
+    }
+    else {
+      setCity('Barcelona')
+    }
+  }, [city])
+
   const handelSubmit = () => {
     event.preventDefault()
-    const newCity = event.target.city.value
-    setCity(newCity)
+    const newValue = event.target.city.value
+    setCity(newValue)
   }
 
   return (
@@ -25,11 +29,14 @@ function App() {
         <h1>Weather Web</h1>
         <h2>by Biel</h2>
         <form onSubmit={handelSubmit} className='form'>
-          <input name='city' type="text" placeholder='Bilbao, Barcelona, Madrid...' />
+          <input name='city' type="text" list='cities' placeholder='Bilbao, Barcelona, Madrid...' />
+          <datalist id='cities'>
+            
+          </datalist>
           <button type='submit'>Ver Tiempo</button>
         </form>
       </header>
-      <CurrentWeather api_key={WEATHER_KEY_API} city={city} setCurrent={setCurrent} setLocation={setLocation} current={current} location={location}/>
+      <CurrentWeather city={city} setCurrent={setCurrent} setLocation={setLocation} current={current} location={location}/>
     </>
   )
 }
