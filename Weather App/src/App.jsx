@@ -29,11 +29,11 @@ function App() {
         <h1>Weather Web</h1>
         <h2>by Biel</h2>
         <form onSubmit={handelSubmit} className='form'>
-          <input name='city' type="text" list='cities' placeholder='Bilbao, Barcelona, Madrid...' />
+          <input id='input' name='city' type="text" list='cities' placeholder='Bilbao, Barcelona, Madrid...' />
           <datalist id='cities'>
             
           </datalist>
-          <button type='submit'>Ver Tiempo</button>
+          <button id='submit' type='submit'>Ver Tiempo</button>
         </form>
       </header>
       <CurrentWeather city={city} setCurrent={setCurrent} setLocation={setLocation} current={current} location={location}/>

@@ -1,42 +1,88 @@
+html {
+  background: linear-gradient(70deg, #6c8fffcb, #5a4effda);
+  min-height: 100%;
+}
+
 .current_weather {
-    display: grid;
-    text-align: left;
-    grid-template-columns: auto auto;
-    max-width: 400px;
-    background-color: #bacaff50;
-    align-items: center;
-    padding: 20px;
-    gap: 20px;
-    border-radius: 20px;
-    box-shadow: 0 4px 8px #36363644;
-    margin: 14px auto;
+  display: grid;
+  text-align: left;
+  grid-template-columns: auto auto;
+  max-width: 400px;
+  background-color: #0039d64b;
+  background: linear-gradient(-70deg, #0039d64b, #0400d64b);
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px #36363644;
+  margin: 14px auto;
 }
 
 .current_weather img {
-    width: 100px;
+  width: 100px;
 }
 
 .current_weather .temp {
-    font-size: 24px;
-    font-weight: 300;
+  font-size: 24px;
+  font-weight: 300;
 }
 
 .current_weather .tempNum {
-    font-size: 42px;
-    font-weight: bold;
+  font-size: 42px;
+  font-weight: bold;
 }
 
 .current_weather .sensation {
-    font-size: 14px;
-    font-weight: 300;
+  font-size: 14px;
+  font-weight: 300;
 }
 
 .current_weather h1 {
-    font-size: 20px;
-    font-weight: normal;
+  font-size: 20px;
+  font-weight: normal;
 }
 
 .info_time {
-    font-size: 12;
-    font-weight: lighter;
+  font-size: 12;
+  font-weight: lighter;
+}
+
+#input {
+  max-width: 300px;
+  border-radius: 20px;
+  padding: 10px;
+  font-size: 18px;
+  margin: 10px;
+  border-color: #364affad;
+  background-color: #cee5fa;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  #input {
+    max-width: 95%;
+    width: 95%;
+    font-size: 16px;
+    padding: 14px;
+    margin: 8px auto;
+  }
+}
+
+#input::placeholder {
+  color: #000000b6;
+}
+
+#submit {
+  background: linear-gradient(70deg, #439bff, #3721fd);
+  color: white;
+  border-radius: 20px;
+  padding: 10px;
+  font-size:20px;
+  transition: 0.2s;
+  border: 2px solid #364affad;
+}
+
+#submit:hover {
+  background-color: #365bff;
+  cursor: pointer;
 }
